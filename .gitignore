@@ -1,0 +1,12 @@
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 本地数据库（太大，应该用脚本在本地重建）
+stocks.db
+
+# 如果 conversations.json 是 AI 对话记录且已通过插件同步，可以忽略
+conversations.json
+
+# 缓存文件（如果可以自动生成）
+stock_list_cache.csv

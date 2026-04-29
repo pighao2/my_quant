@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据分析系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左侧系统导航栏 -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h1>数据分析系统</h1>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-module="market">
+                    <span class="nav-icon">📈</span>
+                    <span>大盘概况</span>
+                </li>
+                <li class="nav-item" data-module="standard">
+                    <span class="nav-icon">🔍</span>
+                    <span>标准选股</span>
+                </li>
+                <li class="nav-item" data-module="sector">
+                    <span class="nav-icon">📊</span>
+                    <span>板块选股</span>
+                </li>
+                <li class="nav-item" data-module="review">
+                    <span class="nav-icon">🔄</span>
+                    <span>智能复盘</span>
+                </li>
+                <li class="nav-item" data-module="ai">
+                    <span class="nav-icon">🤖</span>
+                    <span>AI分析</span>
+                </li>
+                <li class="nav-item" data-module="data-mgr">
+                    <span class="nav-icon">🗄️</span>
+                    <span>数据管理</span>
+                </li>
+                <li class="nav-item" data-module="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span>系统设置</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- 右侧内容区 -->
+        <main class="content-area">
+            <!-- 大盘概况 -->
+            <section id="module-market" class="module-page active">
+                <h2 class="module-title">大盘概况</h2>
+            </section>
+
+            <!-- 标准选股 -->
+            <section id="module-standard" class="module-page">
+                <h2 class="module-title">标准选股</h2>
+            </section>
+
+            <!-- 板块选股 -->
+            <section id="module-sector" class="module-page">
+                <h2 class="module-title">板块选股</h2>
+            </section>
+
+            <!-- 智能复盘 -->
+            <section id="module-review" class="module-page">
+                <h2 class="module-title">智能复盘</h2>
+            </section>
+
+            <!-- AI分析 -->
+            <section id="module-ai" class="module-page">
+                <div class="ai-layout">
+                    <!-- 对话历史侧栏 -->
+                    <aside class="conv-sidebar">
+                        <div class="conv-sidebar-header">
+                            <button id="newConvBtn" class="new-conv-btn">
+                                <span class="new-conv-icon">+</span>
+                                <span>新对话</span>
+                            </button>
+                        </div>
+                        <div id="convList" class="conv-list"></div>
+                    </aside>
+
+                    <!-- 主聊天区 -->
+                    <div class="chat-main">
+                        <div class="chat-toolbar">
+                            <div class="model-selector-wrapper">
+                                <button id="modelSelectorBtn" class="model-selector-btn">
+                                    <span id="currentModelName">DeepSeek Chat</span>
+                                    <span class="dropdown-arrow">▾</span>
+                                </button>
+                                <div id="modelDropdown" class="model-dropdown hidden">
+                                    {% for m in models %}
+                                    <div class="model-option" data-model-id="{{ m.id }}">
+                                        <span class="model-option-name">{{ m.name }}</span>
+                                        <span class="model-option-check">✓</span>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="chatMessages" class="chat-messages">
+                            <div class="welcome-message">
+                                <div class="welcome-icon">🤖</div>
+                                <h3>AI 分析助手</h3>
+                                <p>我可以基于本地数据库中的真实A股数据，帮你进行：</p>
+                                <div class="welcome-suggestions">
+                                    <button class="suggestion-chip" data-query="查询最新交易日的第二阶段股票有哪些？">第二阶段选股</button>
+                                    <button class="suggestion-chip" data-query="统计全市场今日涨幅前10的股票">市场涨幅榜</button>
+                                    <button class="suggestion-chip" data-query="帮我分析贵州茅台(600519.SH)近60个交易日的走势和均线情况">个股分析</button>
+                                    <button class="suggestion-chip" data-query="计算一个简单的均线突破策略：买入条件是收盘价上穿20日均线且当日涨幅>2%，卖出条件是收盘价跌破10日均线，请基于最近一年数据做回测">策略回测</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chat-input-area">
+                            <div class="chat-input-wrapper">
+                                <textarea id="chatInput" class="chat-input" placeholder="输入问题，AI将基于真实数据库数据回答..." rows="1" maxlength="4000"></textarea>
+                                <button id="sendBtn" class="send-btn" title="发送">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 2L11 13"></path>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="input-hint">AI可直接查询本地数据库中的真实行情数据</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 数据管理 -->
+            <section id="module-data-mgr" class="module-page">
+                <h2 class="module-title">数据管理</h2>
+            </section>
+
+            <!-- 系统设置 -->
+            <section id="module-settings" class="module-page">
+                <h2 class="module-title">系统设置</h2>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
